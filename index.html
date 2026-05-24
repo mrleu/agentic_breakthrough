@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 Agentic Breakthroughs</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b1d22;
+      --muted: #626976;
+      --paper: #f7f4ef;
+      --panel: #fffdf8;
+      --line: #d9d4ca;
+      --blue: #2764a4;
+      --green: #23735a;
+      --red: #a33e3b;
+      --gold: #9a6a16;
+      --violet: #6c4ea3;
+      --shadow: 0 16px 42px rgba(36, 32, 26, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    header {
+      min-height: 64vh;
+      display: grid;
+      align-items: end;
+      padding: 36px clamp(18px, 5vw, 64px);
+      background:
+        linear-gradient(180deg, rgba(27, 29, 34, 0.12), rgba(27, 29, 34, 0.58)),
+        linear-gradient(120deg, #225f76 0%, #e6b855 42%, #d66557 66%, #25344d 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: auto -4vw -20vh -4vw;
+      height: 44vh;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 84px),
+        linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.18));
+      transform: skewY(-3deg);
+      pointer-events: none;
+    }
+
+    .hero {
+      max-width: 980px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kicker {
+      margin: 0 0 18px;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 920px;
+      font-size: clamp(2.7rem, 7vw, 6.7rem);
+      line-height: 0.92;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 24px 0 0;
+      max-width: 760px;
+      font-size: clamp(1.02rem, 1.8vw, 1.35rem);
+      line-height: 1.55;
+    }
+
+    main {
+      padding: 24px clamp(16px, 4vw, 56px) 64px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin: 0 auto 24px;
+      max-width: 1180px;
+    }
+
+    .status {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: white;
+    }
+
+    .dashboard {
+      max-width: 1180px;
+      margin: 0 auto 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .summary-panel,
+    .chart-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .summary-panel h2,
+    .chart-panel h2,
+    .sources h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .takeaways {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .takeaway {
+      border-left: 4px solid var(--blue);
+      padding: 10px 12px;
+      background: #f4f8fa;
+      min-height: 118px;
+    }
+
+    .takeaway:nth-child(2) {
+      border-color: var(--green);
+      background: #f1f8f4;
+    }
+
+    .takeaway:nth-child(3) {
+      border-color: var(--red);
+      background: #fbf0ef;
+    }
+
+    .takeaway strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .takeaway span {
+      color: var(--muted);
+      line-height: 1.42;
+      font-size: 0.93rem;
+    }
+
+    .chart {
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chart-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 32px;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .track {
+      height: 16px;
+      border-radius: 999px;
+      background: #e2ddd4;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(27, 29, 34, 0.04);
+    }
+
+    .bar {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #23735a 0%, #d08a24 58%, #a33e3b 100%);
+      box-shadow: 0 3px 10px rgba(35, 115, 90, 0.2);
+    }
+
+    .bar.forecast {
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(154, 106, 22, 0.42) 0 8px,
+        rgba(154, 106, 22, 0.18) 8px 16px
+      );
+      box-shadow: none;
+    }
+
+    .months {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .month-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(36, 32, 26, 0.09);
+      min-height: 365px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .month-card.is-hidden {
+      display: none;
+    }
+
+    .month-head {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .month-head h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .badge {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: white;
+      background: var(--blue);
+    }
+
+    .badge.outlook {
+      background: var(--gold);
+    }
+
+    .month-body {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .lane {
+      border-left: 4px solid var(--violet);
+      padding-left: 12px;
+    }
+
+    .lane.shopping {
+      border-color: var(--green);
+    }
+
+    .lane h4 {
+      margin: 0 0 6px;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .lane p {
+      margin: 0;
+      line-height: 1.48;
+      font-size: 0.96rem;
+    }
+
+    .why {
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.92rem;
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding: 0 16px 16px;
+    }
+
+    .source-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: #f1eee7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #39404a;
+    }
+
+    .sources {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .source-grid {
+      columns: 2 320px;
+      column-gap: 28px;
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .source-grid li {
+      break-inside: avoid;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 920px) {
+      .dashboard,
+      .months {
+        grid-template-columns: 1fr;
+      }
+
+      .takeaways {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        min-height: 58vh;
+      }
+
+      .toolbar {
+        align-items: stretch;
+      }
+
+      .filters,
+      .filters button {
+        width: 100%;
+      }
+
+      .filters button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <section class="hero">
+      <p class="kicker">Agentic AI and agentic commerce, month by month</p>
+      <h1>2026 Agent Breakthrough Brief</h1>
+      <p>A practical HTML briefing on where agents crossed from demos into infrastructure, work platforms, security controls, and shopping flows.</p>
+    </section>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Timeline controls">
+      <div class="status">As of <strong>May 23, 2026</strong>. January through May are evidence-backed; June through December are labeled outlook because those months are still in the future.</div>
+      <div class="filters" role="group" aria-label="Filter months">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="confirmed" aria-pressed="false">Confirmed</button>
+        <button type="button" data-filter="outlook" aria-pressed="false">Outlook</button>
+      </div>
+    </section>
+
+    <section class="dashboard" aria-label="Executive summary">
+      <div class="summary-panel">
+        <h2>Executive Read</h2>
+        <div class="takeaways">
+          <div class="takeaway">
+            <strong>Agent stack matured.</strong>
+            <span>The year moved from “agent as chatbot” toward harnesses, sandboxes, observability, policy, identity, and performance loops.</span>
+          </div>
+          <div class="takeaway">
+            <strong>Shopping became a protocol race.</strong>
+            <span>Google UCP, OpenAI ACP, Microsoft Copilot Checkout, Visa, Mastercard, AmEx, FIS, and others pushed commerce agents toward checkout-ready plumbing.</span>
+          </div>
+          <div class="takeaway">
+            <strong>Trust became the bottleneck.</strong>
+            <span>The breakout theme is not autonomy alone; it is controlled autonomy: scoped permissions, agent identity, fraud controls, and auditability.</span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-panel">
+        <h2>Momentum Signal</h2>
+        <p class="chart-note">A 0-100 editorial heat score for confirmed months. Future months are shown as TBD outlook, not measured results.</p>
+        <div id="chart" class="chart" aria-label="Monthly agentic momentum chart"></div>
+      </div>
+    </section>
+
+    <section id="months" class="months" aria-label="Monthly summaries"></section>
+
+    <section class="sources">
+      <h2>Sources Used</h2>
+      <ol class="source-grid">
+        <li><a href="https://news.microsoft.com/source/2026/01/08/microsoft-propels-retail-forward-with-agentic-ai-capabilities-that-power-intelligent-automation-for-every-retail-function/" target="_blank" rel="noreferrer">Microsoft retail agentic AI and Copilot Checkout, Jan. 8</a></li>
+        <li><a href="https://blog.google/company-news/inside-google/message-ceo/nrf-2026-remarks/" target="_blank" rel="noreferrer">Google NRF remarks, UCP and Gemini Enterprise for CX, Jan. 11</a></li>
+        <li><a href="https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-launches-industry-first-ai-transaction-platform-to-help-banks-lead" target="_blank" rel="noreferrer">FIS agentic commerce bank offering, Jan. 12</a></li>
+        <li><a href="https://www.ibm.com/new/announcements/ibm-consulting-delivers-industrys-first-enterprise-scale-agentic-ai-platform-natively-integrated-with-aws" target="_blank" rel="noreferrer">IBM Enterprise Advantage on AWS, Jan. 19</a></li>
+        <li><a href="https://www.cadence.com/content/cadence-www/global/en_US/home/company/newsroom/press-releases/pr/2026/cadence-unleashes-chipstack-ai-super-agent-pioneering-a-new.html" target="_blank" rel="noreferrer">Cadence ChipStack AI Super Agent, Feb. 10</a></li>
+        <li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html" target="_blank" rel="noreferrer">Amazon Bedrock AgentCore release notes, 2026</a></li>
+        <li><a href="https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform" target="_blank" rel="noreferrer">NVIDIA Vera Rubin platform, Mar. 16</a></li>
+        <li><a href="https://blogs.microsoft.com/blog/2026/03/09/introducing-the-first-frontier-suite-built-on-intelligence-trust/" target="_blank" rel="noreferrer">Microsoft Agent 365 and Frontier Suite, Mar. 9</a></li>
+        <li><a href="https://blog.google/products-and-platforms/products/shopping/ucp-updates/" target="_blank" rel="noreferrer">Google UCP updates, Mar. 19</a></li>
+        <li><a href="https://openai.com/index/powering-product-discovery-in-chatgpt/" target="_blank" rel="noreferrer">OpenAI product discovery in ChatGPT, Mar. 24</a></li>
+        <li><a href="https://www.mynewsdesk.com/uk/visa/pressreleases/visa-launches-agentic-ready-programme-to-advance-agentic-commerce-in-europe-3437886" target="_blank" rel="noreferrer">Visa Agentic Ready, Mar. 17</a></li>
+        <li><a href="https://openai.com/index/the-next-evolution-of-the-agents-sdk" target="_blank" rel="noreferrer">OpenAI Agents SDK evolution, Apr. 15</a></li>
+        <li><a href="https://aws.amazon.com/about-aws/whats-new/2026/04/agentcore-new-features-to-build-agents-faster/" target="_blank" rel="noreferrer">AWS AgentCore managed harness and CLI, Apr. 22</a></li>
+        <li><a href="https://newsroom.ibm.com/2026-04-15-IBM-Announces-New-Cybersecurity-Measures-to-Help-Enterprises-Confront-Agentic-Attacks" target="_blank" rel="noreferrer">IBM Autonomous Security, Apr. 15</a></li>
+        <li><a href="https://www.nasdaq.com/press-release/american-express-debuts-agentic-commerce-experiences-acetm-developer-kit-and" target="_blank" rel="noreferrer">American Express ACE developer kit, Apr. 14</a></li>
+        <li><a href="https://www.nasdaq.com/press-release/experian-announces-agent-trust-power-trusted-ai-driven-commerce-2026-04-30" target="_blank" rel="noreferrer">Experian Agent Trust, Apr. 30</a></li>
+        <li><a href="https://aws.amazon.com/blogs/machine-learning/introducing-the-agent-performance-loop-agentcore-optimization-now-in-preview/" target="_blank" rel="noreferrer">AWS AgentCore Optimization, May 4</a></li>
+        <li><a href="https://www.itpro.com/technology/artificial-intelligence/dell-unveils-deskside-agentic-ai-at-dell-technologies-world-2026" target="_blank" rel="noreferrer">Dell Deskside Agentic AI, May 18</a></li>
+        <li><a href="https://apnews.com/article/a984e6756032dc4af260f8fa27e8f4a9" target="_blank" rel="noreferrer">AP on Google I/O 2026 and Gemini Spark, May 19</a></li>
+        <li><a href="https://www.tomsguide.com/tech-events/googles-new-universal-cart-uses-ai-to-track-deals-and-shop-across-apps" target="_blank" rel="noreferrer">Tom's Guide on Google Universal Cart, May 19</a></li>
+      </ol>
+    </section>
+
+    <footer>
+      Future months are directional scenarios based on confirmed 2026 trajectories, not claims of events that have already happened.
+    </footer>
+  </main>
+
+  <script>
+    const months = [
+      {
+        month: "January",
+        type: "confirmed",
+        score: 88,
+        agent: "The opening breakthrough was enterprise and retail agents becoming board-level infrastructure. Microsoft launched retail agentic AI with Copilot Checkout in the U.S.; Google introduced UCP and Gemini Enterprise for Customer Experience at NRF; IBM framed governed enterprise agents as an AWS-native consulting platform.",
+        shopping: "Agentic shopping moved from product search into checkout rails. Copilot Checkout kept purchases inside Copilot, Google UCP aimed to make agent-driven shopping interoperable, and FIS launched bank tooling to identify and authorize agent-initiated transactions.",
+        why: "This was the month agentic commerce became a standards, payments, and retailer-integration problem, not merely a better recommendation widget.",
+        links: [
+          ["Microsoft", "https://news.microsoft.com/source/2026/01/08/microsoft-propels-retail-forward-with-agentic-ai-capabilities-that-power-intelligent-automation-for-every-retail-function/"],
+          ["Google", "https://blog.google/company-news/inside-google/message-ceo/nrf-2026-remarks/"],
+          ["FIS", "https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-launches-industry-first-ai-transaction-platform-to-help-banks-lead"],
+          ["IBM", "https://www.ibm.com/new/announcements/ibm-consulting-delivers-industrys-first-enterprise-scale-agentic-ai-platform-natively-integrated-with-aws"]
+        ]
+      },
+      {
+        month: "February",
+        type: "confirmed",
+        score: 66,
+        agent: "The headline was vertical specialization. Cadence announced ChipStack AI Super Agent for front-end silicon design and verification, while AWS AgentCore release notes show the platform adding faster evaluations, compliance certifications, CLI preview, browser profiles, and extension support.",
+        shopping: "Shopping agents had fewer flashy consumer launches, but the breakthrough was preparatory: retailers and banks started treating feed quality, compliance, identity, and agent-readable catalogs as launch blockers rather than back-office details.",
+        why: "February looked quieter, but it mattered because agents were being shaped into domain tools with measurable evaluation and regulated-environment readiness.",
+        links: [
+          ["Cadence", "https://www.cadence.com/content/cadence-www/global/en_US/home/company/newsroom/press-releases/pr/2026/cadence-unleashes-chipstack-ai-super-agent-pioneering-a-new.html"],
+          ["AWS notes", "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"]
+        ]
+      },
+      {
+        month: "March",
+        type: "confirmed",
+        score: 94,
+        agent: "March was an infrastructure acceleration month. NVIDIA announced Vera Rubin and related systems aimed at agentic AI workloads, Microsoft introduced Agent 365 as a control plane for AI agents, and AWS made AgentCore Evaluations generally available.",
+        shopping: "The shopping stack hardened quickly: Google added UCP cart, inventory, pricing, loyalty, and onboarding updates; OpenAI expanded ACP toward richer product discovery in ChatGPT; Visa launched Agentic Ready for issuer testing.",
+        why: "The big shift was from isolated assistants toward managed, measurable, identity-aware systems that can be improved and governed in production.",
+        links: [
+          ["NVIDIA", "https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform"],
+          ["Microsoft", "https://blogs.microsoft.com/blog/2026/03/09/introducing-the-first-frontier-suite-built-on-intelligence-trust/"],
+          ["Google UCP", "https://blog.google/products-and-platforms/products/shopping/ucp-updates/"],
+          ["OpenAI", "https://openai.com/index/powering-product-discovery-in-chatgpt/"],
+          ["Visa", "https://www.mynewsdesk.com/uk/visa/pressreleases/visa-launches-agentic-ready-programme-to-advance-agentic-commerce-in-europe-3437886"]
+        ]
+      },
+      {
+        month: "April",
+        type: "confirmed",
+        score: 91,
+        agent: "April centered on durability and containment. OpenAI updated the Agents SDK with native sandbox execution, state snapshotting, and rehydration; AWS added a managed harness, AgentCore CLI, and coding-assistant skills; IBM introduced Autonomous Security for agentic attacks.",
+        shopping: "Commerce trust became explicit. American Express introduced its ACE developer kit and protection for registered agent purchases; Experian announced Agent Trust for human-to-agent binding; Kite launched agent identity and payment infrastructure.",
+        why: "The breakthrough was accepting that useful agents need controlled computers, recoverable sessions, and payment-grade identity before they can be trusted with consequential work.",
+        links: [
+          ["OpenAI SDK", "https://openai.com/index/the-next-evolution-of-the-agents-sdk"],
+          ["AWS harness", "https://aws.amazon.com/about-aws/whats-new/2026/04/agentcore-new-features-to-build-agents-faster/"],
+          ["IBM security", "https://newsroom.ibm.com/2026-04-15-IBM-Announces-New-Cybersecurity-Measures-to-Help-Enterprises-Confront-Agentic-Attacks"],
+          ["AmEx", "https://www.nasdaq.com/press-release/american-express-debuts-agentic-commerce-experiences-acetm-developer-kit-and"],
+          ["Experian", "https://www.nasdaq.com/press-release/experian-announces-agent-trust-power-trusted-ai-driven-commerce-2026-04-30"]
+        ]
+      },
+      {
+        month: "May",
+        type: "confirmed",
+        score: 96,
+        agent: "May pushed agents closer to mainstream use. AWS previewed AgentCore Optimization, closing the observe-evaluate-improve loop; Dell unveiled Deskside Agentic AI with NVIDIA; Google I/O highlighted Gemini Spark as a personal AI agent.",
+        shopping: "The consumer shopping breakthrough was Google Universal Cart, a cross-app cart concept that can track prices, suggest products, and support agentic shopping across Google surfaces. Retail CX vendors also added agentic commerce capabilities for brands.",
+        why: "By May, the story was no longer only developers building agents; consumers and enterprise desks were being offered persistent agents that act across apps and workflows.",
+        links: [
+          ["AWS optimize", "https://aws.amazon.com/blogs/machine-learning/introducing-the-agent-performance-loop-agentcore-optimization-now-in-preview/"],
+          ["Dell", "https://www.itpro.com/technology/artificial-intelligence/dell-unveils-deskside-agentic-ai-at-dell-technologies-world-2026"],
+          ["AP Google I/O", "https://apnews.com/article/a984e6756032dc4af260f8fa27e8f4a9"],
+          ["Universal Cart", "https://www.tomsguide.com/tech-events/googles-new-universal-cart-uses-ai-to-track-deals-and-shop-across-apps"]
+        ]
+      },
+      {
+        month: "June",
+        type: "outlook",
+        score: 58,
+        agent: "Watch for the next wave of agent governance: enterprise rollouts of Agent 365-style control planes, agent registries, and stronger rules for tool permissions, data access, and audit trails.",
+        shopping: "The likely shopping battleground is merchant onboarding. The winners will be the platforms that make product feeds, inventory, returns, loyalty, and payment tokens agent-readable without forcing a full commerce replatform.",
+        why: "June has not happened yet; this is the most plausible continuation of the confirmed January-May trajectory.",
+        links: [
+          ["Microsoft Agent 365", "https://blogs.microsoft.com/blog/2026/03/09/introducing-the-first-frontier-suite-built-on-intelligence-trust/"],
+          ["Google UCP", "https://blog.google/products-and-platforms/products/shopping/ucp-updates/"]
+        ]
+      },
+      {
+        month: "July",
+        type: "outlook",
+        score: 54,
+        agent: "Expect more work on long-horizon reliability: checkpointing, replay, memory governance, human approval gates, and evaluations that test task completion rather than single-turn answer quality.",
+        shopping: "The shopping question becomes substitution: can an agent compare, bundle, and reorder across merchants while respecting budget, delivery, returns, and brand preferences?",
+        why: "The confirmed April SDK and May optimization moves point directly toward reliability as the summer gating issue.",
+        links: [
+          ["OpenAI SDK", "https://openai.com/index/the-next-evolution-of-the-agents-sdk"],
+          ["AWS optimize", "https://aws.amazon.com/blogs/machine-learning/introducing-the-agent-performance-loop-agentcore-optimization-now-in-preview/"]
+        ]
+      },
+      {
+        month: "August",
+        type: "outlook",
+        score: 50,
+        agent: "The likely breakthrough category is multi-agent coordination with clean boundaries: specialized agents exchanging state without creating invisible delegation chains or uncontrolled tool access.",
+        shopping: "For commerce, the hard problem is agent-to-agent negotiation: consumer agents, merchant agents, payment agents, and support agents need common semantics for intent, authorization, exceptions, and refunds.",
+        why: "This is an outlook month, but the need follows from the rise of UCP, ACP, issuer programs, and agent identity systems.",
+        links: [
+          ["Google NRF", "https://blog.google/company-news/inside-google/message-ceo/nrf-2026-remarks/"],
+          ["OpenAI ACP", "https://openai.com/index/powering-product-discovery-in-chatgpt/"],
+          ["Visa", "https://www.mynewsdesk.com/uk/visa/pressreleases/visa-launches-agentic-ready-programme-to-advance-agentic-commerce-in-europe-3437886"]
+        ]
+      },
+      {
+        month: "September",
+        type: "outlook",
+        score: 52,
+        agent: "Expect procurement, finance, legal, and IT agents to become the practical enterprise frontier because they have high-value workflows, structured systems, and clear approval chains.",
+        shopping: "Back-to-school and early holiday planning may stress-test agent shopping with bundles, subscriptions, price tracking, and delivery timing, exposing whether carts and checkout standards can handle messy real baskets.",
+        why: "The year-to-date pattern favors narrow, high-accountability workflows over broad autonomous promises.",
+        links: [
+          ["IBM AWS platform", "https://www.ibm.com/new/announcements/ibm-consulting-delivers-industrys-first-enterprise-scale-agentic-ai-platform-natively-integrated-with-aws"],
+          ["FIS", "https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-launches-industry-first-ai-transaction-platform-to-help-banks-lead"]
+        ]
+      },
+      {
+        month: "October",
+        type: "outlook",
+        score: 61,
+        agent: "The probable October theme is developer ecosystems: agent stores, templates, policy packs, eval suites, and reference architectures that make agents repeatable across teams.",
+        shopping: "Holiday commerce will reward agents that can explain tradeoffs, watch price drops, handle low-stock substitutions, and preserve the merchant relationship after checkout.",
+        why: "By this point, the question is less 'can the agent act?' and more 'can teams deploy hundreds of them without chaos?'",
+        links: [
+          ["AWS AgentCore notes", "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"],
+          ["Microsoft retail", "https://news.microsoft.com/source/2026/01/08/microsoft-propels-retail-forward-with-agentic-ai-capabilities-that-power-intelligent-automation-for-every-retail-function/"]
+        ]
+      },
+      {
+        month: "November",
+        type: "outlook",
+        score: 64,
+        agent: "November should reveal whether personal agents are sticky. The meaningful metric is not demos, but repeated delegated tasks with user-correctable memory, clear permissions, and low regret.",
+        shopping: "Black Friday will be the obvious test: shopping agents need to detect real discounts, avoid counterfeit or low-quality offers, respect shipping deadlines, and complete checkout without burying consent.",
+        why: "Agentic commerce either proves itself in high-intent seasonal shopping or gets pushed back into assisted discovery.",
+        links: [
+          ["Universal Cart", "https://www.tomsguide.com/tech-events/googles-new-universal-cart-uses-ai-to-track-deals-and-shop-across-apps"],
+          ["OpenAI shopping", "https://openai.com/index/powering-product-discovery-in-chatgpt/"]
+        ]
+      },
+      {
+        month: "December",
+        type: "outlook",
+        score: 67,
+        agent: "The likely year-end breakthrough is normalization: agents judged by reliability, governance, economics, and customer outcomes rather than novelty. Expect consolidation around the platforms that make agents observable and controllable.",
+        shopping: "The shopping endpoint is agentic customer lifecycle: discovery, purchase, delivery exceptions, returns, warranty, support, and replenishment handled as one delegated relationship.",
+        why: "If the January-May arc continues, December’s story will be whether agentic AI became an operating layer rather than an interface trend.",
+        links: [
+          ["Google UCP", "https://blog.google/company-news/inside-google/message-ceo/nrf-2026-remarks/"],
+          ["AmEx ACE", "https://www.nasdaq.com/press-release/american-express-debuts-agentic-commerce-experiences-acetm-developer-kit-and"],
+          ["Experian", "https://www.nasdaq.com/press-release/experian-announces-agent-trust-power-trusted-ai-driven-commerce-2026-04-30"]
+        ]
+      }
+    ];
+
+    const monthsEl = document.querySelector("#months");
+    const chartEl = document.querySelector("#chart");
+    const buttons = document.querySelectorAll("[data-filter]");
+
+    function renderMonths(filter = "all") {
+      monthsEl.innerHTML = months.map((item) => {
+        const hidden = filter !== "all" && item.type !== filter;
+        const badgeClass = item.type === "outlook" ? "badge outlook" : "badge";
+        const badgeText = item.type === "outlook" ? "Outlook" : "Confirmed";
+        const links = item.links.map(([label, href]) => `<a href="${href}" target="_blank" rel="noreferrer">${label}</a>`).join("");
+        return `
+          <article class="month-card${hidden ? " is-hidden" : ""}" data-type="${item.type}">
+            <div class="month-head">
+              <h3>${item.month}</h3>
+              <span class="${badgeClass}">${badgeText}</span>
+            </div>
+            <div class="month-body">
+              <section class="lane">
+                <h4>Agentic breakthrough</h4>
+                <p>${item.agent}</p>
+              </section>
+              <section class="lane shopping">
+                <h4>Shopping breakthrough</h4>
+                <p>${item.shopping}</p>
+              </section>
+              <p class="why">${item.why}</p>
+            </div>
+            <div class="source-links">${links}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderChart() {
+      chartEl.innerHTML = months.map((item) => `
+        <div class="bar-row">
+          <span>${item.month.slice(0, 3)}</span>
+          <span class="track"><span class="bar${item.type === "outlook" ? " forecast" : ""}" style="width: ${item.type === "outlook" ? 42 : item.score}%"></span></span>
+          <span>${item.type === "outlook" ? "TBD" : item.score}</span>
+        </div>
+      `).join("");
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((btn) => btn.setAttribute("aria-pressed", "false"));
+        button.setAttribute("aria-pressed", "true");
+        renderMonths(button.dataset.filter);
+      });
+    });
+
+    renderChart();
+    renderMonths();
+  </script>
+</body>
+</html>
